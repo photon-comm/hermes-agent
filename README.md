@@ -4,16 +4,6 @@ This template runs [Hermes Agent](https://github.com/NousResearch/hermes-agent),
 
 It uses the Photon platform plugin that ships with Hermes. The plugin holds a long-lived gRPC stream to Photon through a small Node sidecar inside the container, so the service needs no public URL and no open port. Everything is configured from environment variables, and all of Hermes's state lives on one volume at `/opt/data`.
 
-## Set up through the Photon dashboard
-
-1. In the [Photon dashboard](https://app.photon.codes), create a project from the **Hermes Agent** template.
-2. Choose a shared or a dedicated iMessage line.
-3. Confirm your phone number.
-4. Connect your Railway account.
-5. Provide your OpenRouter API key as `OPENROUTER_API_KEY`. To use a model other than the default, set `HERMES_MODEL`.
-
-Photon deploys this template to your Railway account with the Photon variables already set. When the deploy finishes, text the iMessage number the dashboard shows you.
-
 ## Deploy by hand on Railway
 
 You need the [Railway CLI](https://docs.railway.com/cli) and the values described in [Environment variables](#environment-variables).
@@ -103,10 +93,6 @@ After that, the upstream image takes over. It prepares the volume and drops to t
 ## Hermes version
 
 The Dockerfile pins Hermes Agent v0.21.5, release `v2026.9.24` (upstream commit `f97608f1`), by tag and image digest. To upgrade, change the tag and the digest in the `FROM` line together and rebuild.
-
-## photon.jsonc
-
-`photon.jsonc` tells Photon what this template needs, so the Photon dashboard can set it up without anyone pasting a Photon key. It names the iMessage channel, says Hermes holds a stream open to Photon, lists the three Photon variables Photon writes into the service and the OpenRouter key you fill in, and describes the Railway service: built from the Dockerfile, one replica, a volume at `/opt/data`. Change it in the same pull request as the code it describes. A workflow checks it on every pull request with [`@photon-ai/template`](https://www.npmjs.com/package/@photon-ai/template), the reader Photon uses; run `npx @photon-ai/template check photon.jsonc` to check it yourself.
 
 ## Credits and license
 

@@ -1,7 +1,8 @@
 # Checks photon.jsonc, the file that tells Photon what this template needs,
 # with @photon-ai/template, the reader Photon itself uses. Each problem shows
 # on its line of the pull request. It runs on every pull request, so it can
-# be a required check.
+# be a required check. With no photon.jsonc, Photon doesn't list the template,
+# and there is nothing to check.
 name: photon.jsonc
 
 on:
@@ -24,3 +25,4 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes @photon-ai/template@0 check photon.jsonc
+        if: hashFiles('photon.jsonc') != ''
